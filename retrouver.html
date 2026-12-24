@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrouver mon achat ou ouvrir une sauvegarde</title>
+<meta name="description" content="Saisissez votre référence de paiement pour rouvrir l’accès à votre document, ou ouvrez un fichier de sauvegarde sur un nouvel appareil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5566">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Plan de Prévention Express">
+<meta property="og:title" content="Retrouver mon achat ou ouvrir une sauvegarde">
+<meta property="og:description" content="Saisissez votre référence de paiement pour rouvrir l’accès à votre document, ou ouvrez un fichier de sauvegarde sur un nouvel appareil.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/encode-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete" data-header><div class="dans">
+<a class="marque" href="index.html"><svg viewBox="0 0 46 34" aria-hidden="true"><rect x="1.500" y="1.500" width="27" height="20" fill="#0b5566" stroke="#10262d" stroke-width="3"/><g class="z2"><rect x="17.500" y="11.500" width="27" height="21" fill="#fff" stroke="#10262d" stroke-width="3"/></g><rect x="17.500" y="11.500" width="11" height="10" fill="#d6f13c" stroke="#10262d" stroke-width="3"/></svg><span>Plan de Prévention<br>Express</span></a>
+<button class="ouvre" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+<nav class="menu" id="menu" data-nav aria-label="Navigation principale"><a href="exemple.html">Exemple</a><a href="outils-et-guides.html">Outils et guides</a><a href="index.html#tarif">Tarif</a><a href="aide.html">Aide</a><a class="k-btn" href="creer.html">Créer mon document</a></nav>
+</div></header>
+<main id="contenu">
+<div class="page-tete"><div class="dans"><h1 data-split>Retrouver mon achat</h1><p class="chapo">Deux gestes, selon ce qui vous manque : le droit de télécharger ou vos réponses.</p></div></div>
+<div class="dans"><div class="outil-boite"><h2>Rouvrir l’accès avec la référence de paiement</h2><p>Utile si vous avez changé d’appareil ou vidé votre navigateur. La référence commence par <strong>cs_</strong> et figure dans l’adresse de la page de retour après le paiement.</p><form id="retrouver" novalidate><div class="champ"><label for="r-ref">Référence de paiement</label><input id="r-ref" type="text" autocomplete="off" spellcheck="false" placeholder="cs_live_..." aria-describedby="r-err"></div><p class="k-err" id="r-err" role="alert"></p><p style="margin-top:16px"><button class="k-btn" type="submit">Vérifier ma référence</button></p></form><div class="resultat oui" id="r-ok" tabindex="-1" hidden></div></div>
+<div class="outil-boite"><h2>Ouvrir un fichier de sauvegarde</h2><p>Il s’agit du fichier .json enregistré depuis le questionnaire. Il contient vos réponses. Si un document est déjà ouvert sur cet appareil, il est gardé dans « Mes documents ».</p><div class="champ"><label for="r-fic">Fichier de sauvegarde</label><input id="r-fic" type="file" accept="application/json,.json" aria-describedby="r-err2"></div><p class="k-err" id="r-err2" role="alert"></p></div>
+<div class="note" style="max-width:940px;margin:0 auto 60px"><p>Vous avez perdu la référence ? Elle est rattachée à votre reçu. Écrivez à <a data-cfg="editeur.email">adresse à venir</a> avec la date et l’adresse e-mail de l’achat.</p></div></div>
+</main>
+<footer class="pied"><div class="dans">
+<div><a class="marque" href="index.html"><svg viewBox="0 0 46 34" aria-hidden="true"><rect x="1.500" y="1.500" width="27" height="20" fill="#0b5566" stroke="#10262d" stroke-width="3"/><g class="z2"><rect x="17.500" y="11.500" width="27" height="21" fill="#fff" stroke="#10262d" stroke-width="3"/></g><rect x="17.500" y="11.500" width="11" height="10" fill="#d6f13c" stroke="#10262d" stroke-width="3"/></svg><span>Plan de Prévention<br>Express</span></a><p style="margin-top:14px">Service privé d’aide à la rédaction. Il n’est lié ni au ministère du Travail, ni à l’INRS, ni aux Carsat. Les responsables des entreprises vérifient et signent le document.</p></div>
+<div><h2>Documents</h2><ul><li><a href="creer.html?type=plan">Plan de prévention</a></li><li><a href="creer.html?type=proto">Protocole de sécurité</a></li><li><a href="exemple.html">Exemple complet</a></li><li><a href="retrouver.html">Retrouver mon achat</a></li></ul></div>
+<div><h2>Gratuit</h2><ul><li><a href="test-plan-obligatoire.html">Test : écrit obligatoire ?</a></li><li><a href="permis-de-feu.html">Permis de feu</a></li><li><a href="calcul-400-heures.html">Calcul des 400 heures</a></li><li><a href="outils-et-guides.html#guides">Guides</a></li></ul></div>
+<div><h2>Informations</h2><ul><li><a href="aide.html">Aide</a></li><li><a href="cgv.html">Conditions de vente</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+<p class="bas">Textes vérifiés le 24 décembre 2026. Ce site donne une information générale et ne remplace pas un conseil juridique.</p>
+</div></footer>
+<script src="config.js" defer></script>
+<script src="kit/kit.js" defer></script>
+<script src="assets/data-sites.js" defer></script>
+<script src="assets/data-regles.js" defer></script>
+<script src="assets/data-ops.js" defer></script>
+<script src="assets/data-proto.js" defer></script>
+<script src="assets/moteur.js" defer></script>
+<script src="assets/outils.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

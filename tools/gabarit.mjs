@@ -53,7 +53,7 @@ ${kit ? ['config.js', ...scripts.filter(s => s.startsWith('kit/')), 'kit/kit.js'
 </body>
 </html>
 `;
-  fs.writeFileSync(new URL(f, RACINE), typo(html));
+  fs.writeFileSync(new URL(f, RACINE), typo(html).replace(/(<h1 data-split>)([\s\S]*?)(<\/h1>)/g, (m, a, b, c) => a + b.replace(/([^\s<>]+)\u00a0([:;?!»])/g, '<span class="ins">$1\u00a0$2</span>') + c));
 };
 export const faq = q => `<div class="faq">${q.map(([t, r]) => `<details><summary>${t}</summary><div class="rep"><div>${r}</div></div></details>`).join('')}</div>`;
 export const faqLd = q => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.map(([t, r]) => ({ '@type': 'Question', name: typo(t), acceptedAnswer: { '@type': 'Answer', text: typo(r.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) } })) });
