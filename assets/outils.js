@@ -3,7 +3,7 @@
   'use strict';
   const h = K.h, $ = K.$, $$ = K.$$, PP = window.PP || {};
   const montre = e => { e.hidden = false; if (!K.calm) e.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); e.scrollIntoView({ behavior: K.calm ? 'auto' : 'smooth', block: 'nearest' }); e.focus({ preventScroll: true }); };
-  const art = a => h('a', { href: 'https://code.travail.gouv.fr/code-du-travail/' + a.toLowerCase() }, a), btn = (t, u, g) => h('a', { class: 'k-btn' + (g ? ' ghost' : ''), href: u }, t);
+  const art = a => h('a', { class: 'art', href: 'https://code.travail.gouv.fr/code-du-travail/' + a.toLowerCase() }, a), btn = (t, u, g) => h('a', { class: 'k-btn' + (g ? ' ghost' : ''), href: u }, t);
 
   /* ---- test ---- */
   const ft = $('#test');

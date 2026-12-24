@@ -21,7 +21,9 @@
   }
   const seq = $('[data-seq]');
   if (seq && !K.calm) {
-    seq.classList.add('vive'); const li = K.$$('.etapes li', seq), f = K.$$('.f', seq); let t, der = -1;
+    /* écran trop bas pour tenir la scène et le texte : les quatre étapes s'affichent à la suite, sans défilement lié */
+    const haut = matchMedia('(min-width:901px) and (min-height:620px),(max-width:900px) and (min-height:640px)'), regle = () => seq.classList.toggle('vive', haut.matches); regle(); haut.addEventListener('change', regle);
+    const li = K.$$('.etapes li', seq), f = K.$$('.f', seq); let t, der = -1;
     const pas = () => { t = 0; const q = seq.getBoundingClientRect(), p = Math.max(0, Math.min(1, -q.top / Math.max(1, q.height - innerHeight))); seq.style.setProperty('--p', p.toFixed(4)); const n = Math.min(3, Math.floor(p * 4.2)); if (n === der) return; der = n; li.forEach((e, i) => e.classList.toggle('on', i === n)); f.forEach(e => e.classList.toggle('on', +e.dataset.f <= n + 1)); };
     addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(pas); }, { passive: true }); addEventListener('resize', pas); pas();
   }

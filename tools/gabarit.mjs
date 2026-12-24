@@ -1,9 +1,16 @@
 /* En-tête, pied et utilitaires communs à toutes les pages */
 import fs from 'node:fs'; import { logo } from './illus.mjs';
 export const RACINE = new URL('../', import.meta.url);
-export const typo = s => s.replace(/(<(?:script|style|svg)[\s\S]*?<\/(?:script|style|svg)>)|(<[^>]+>)|([^<]+)/g, (m, a, b, t) => t ? t.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ«]|$)/g, '’').replace(/ (?=[:;?!»%€])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2').replace(/(\d) (heures|h|mètres|m|t|km|mois|jours|litres|minutes|heure|dB|ans|an)\b/g, '$1\u00a0$2') : b ? b.replace(/(placeholder|alt|aria-label|content)="([^"]*)"/g, (z, k, v) => `${k}="${v.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])/g, '’')}"`) : m);
-export const ART = a => `<a href="https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase().replace('.', '')}">${a}</a>`;
+export const typo = s => s.replace(/(<(?:script|style|svg)[\s\S]*?<\/(?:script|style|svg)>)|(<[^>]+>)|([^<]+)/g, (m, a, b, t) => t ? t.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ«]|$)/g, '’').replace(/ (?=[:;?!»%€])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2').replace(/(\d) (heures|h|mètres|m|t|km|mois|jours|litres|minutes|heure|dB|ans|an)\b/g, '$1\u00a0$2') : b ? b.replace(/(placeholder|alt|aria-label|content|data-l)="([^"]*)"/g, (z, k, v) => `${k}="${v.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])/g, '’')}"`) : m);
+export const ART = a => `<a class="art" href="https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase().replace('.', '')}">${a}</a>`;
 export const V = Date.now().toString(36);
+/* numéros d'articles : le lien peut passer à la ligne, pas le numéro */
+export const nums = t => t.replace(/\b[LRD]\d{4}-\d+\b/g, '<span class="ins">$&</span>');
+/* tableaux : chaque cellule porte le nom de sa colonne, affiché en bloc sous 640 px ; les rôles gardent le sens du tableau */
+const tableaux = html => html.replace(/<div class="tab( deux)?" aria-label="([^"]*)"><table>([\s\S]*?)<\/table><\/div>/g, (m, deux, nom, t) => {
+  const cols = [...t.matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)].map(x => x[1]), [tete, corps] = t.split('</thead>');
+  return `<div class="tab"><table role="table" aria-label="${nom}">` + tete.replace('<thead>', '<thead role="rowgroup">').replace('<tr>', '<tr role="row">').replace(/<th scope="col">/g, '<th scope="col" role="columnheader">') + '</thead>' + corps.replace('<tbody>', '<tbody role="rowgroup">').replace(/<tr>([\s\S]*?)<\/tr>/g, (l, c) => { let i = 0; return '<tr role="row">' + c.replace(/<td>([\s\S]*?)<\/td>/g, (z, v) => { const n = i++, cle = !n && !deux; return `<${cle ? 'th scope="row" role="rowheader"' : 'td role="cell"'} data-l="${cols[n]}">${v}</${cle ? 'th' : 'td'}>`; }) + '</tr>'; }) + '</table></div>';
+});
 const NAV = [['exemple.html', 'Exemple'], ['outils-et-guides.html', 'Outils et guides'], ['index.html#tarif', 'Tarif'], ['aide.html', 'Aide']];
 export const page = (f, { titre, desc, corps, scripts = [], ld = [], classe = '', og = '', kit = true }) => {
   if (titre.length > 68 || titre.length < 20) console.warn('titre', f, titre.length); if (desc.length < 70 || desc.length > 165) console.warn('description', f, desc.length);
@@ -53,7 +60,7 @@ ${kit ? ['config.js', ...scripts.filter(s => s.startsWith('kit/')), 'kit/kit.js'
 </body>
 </html>
 `;
-  fs.writeFileSync(new URL(f, RACINE), typo(html).replace(/(<h1 data-split>)([\s\S]*?)(<\/h1>)/g, (m, a, b, c) => a + b.replace(/([^\s<>]+)\u00a0([:;?!»])/g, '<span class="ins">$1\u00a0$2</span>') + c));
+  fs.writeFileSync(new URL(f, RACINE), typo(tableaux(html)).replace(/(<h1 data-split>)([\s\S]*?)(<\/h1>)/g, (m, a, b, c) => a + b.replace(/([^\s<>]+)\u00a0([:;?!»])/g, '<span class="ins">$1\u00a0$2</span>') + c));
 };
 export const faq = q => `<div class="faq">${q.map(([t, r]) => `<details><summary>${t}</summary><div class="rep"><div>${r}</div></div></details>`).join('')}</div>`;
 export const faqLd = q => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.map(([t, r]) => ({ '@type': 'Question', name: typo(t), acceptedAnswer: { '@type': 'Answer', text: typo(r.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) } })) });
