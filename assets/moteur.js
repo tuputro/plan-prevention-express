@@ -52,6 +52,7 @@
     if (!act.includes('salaries')) act.unshift('salaries');
     if (!dg.includes('acces')) dg.unshift('acces');
     if (s.op.ferme && !act.includes('nuit')) act.push('nuit');
+    if (dg.includes('confine') && !act.includes('cuves') && !act.includes('bio')) act.push('cuves'); // entrer dans un volume clos suppose qu'il existe
     const ordA = Object.keys(PP.ACT), ordD = Object.keys(PP.DG);
     act.sort((x, y) => ordA.indexOf(x) - ordA.indexOf(y)); dg.sort((x, y) => ordD.indexOf(x) - ordD.indexOf(y));
     const off = arr(s.croix && s.croix.off);

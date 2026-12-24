@@ -12,7 +12,7 @@ puis ouvrir http://localhost:8000/
 - `*.html` : pages générées, versionnées à la racine. Ne pas les modifier à la main.
 - `tools/build.mjs` : fabrique les pages (`node tools/build.mjs`). Textes dans `tools/page*.mjs`, dessins dans `tools/illus.mjs`.
 - `tools/images.py` : vignettes des pages d'exemple et `og.png` (Playwright et poppler). À relancer si le document change.
-- `assets/data-*.js` : sites, interventions, 159 croisements, protocole et langues.
+- `assets/data-*.js` : sites, interventions, 164 croisements, protocole et langues.
 - `assets/moteur.js` : calcul des croisements et des obligations. `assets/doc.js`, `assets/doc-proto.js` : les documents PDF. `assets/plan.js` : plan de circulation. `assets/lettres.js` : lettres polonaises et roumaines.
 - `assets/creer.js` : questionnaire. `assets/outils.js` : outils gratuits, exemple, achat retrouvé.
 - `kit/` : moteur commun, à ne pas modifier. `functions/` : paiement Stripe (Cloudflare Pages).

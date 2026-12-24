@@ -38,6 +38,7 @@
     }]);
     S.push(['Accord et mises à jour', () => {
       const m = PP.manques(s); if (m.length) { d.h2('À compléter avant de signer'); PP.cases(d, m.map(t => ({ t }))); }
+      d.ensure(190);
       d.text(`Le protocole est établi après un échange entre les deux employeurs, avant la première opération (R4515-8). Il est daté et signé. Chaque entreprise en garde un exemplaire, à disposition de son CSE et de l’inspection du travail (R4515-11).${p.inconnu ? ' Le transporteur n’étant pas connu à l’avance, le site donne et recueille les informations à l’arrivée avec la fiche jointe (R4515-10).' : ''}`);
       PP.signer(d, [{ t: 'Pour l’entreprise d’accueil', n: net(eu.resp), f: net(eu.fonction) }, { t: 'Pour le transporteur', n: p.inconnu ? '' : net(ee.resp), f: '' }]);
       PP.journal(d, 'Mises à jour et écarts constatés', [{ w: .16, label: 'Date' }, { w: .5, label: 'Changement ou écart, mesure décidée' }, { w: .17, label: 'Visa accueil' }, { w: .17, label: 'Visa transport' }]);

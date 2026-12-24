@@ -120,7 +120,7 @@ export const GUIDES = [
 ];
 export default () => {
   GUIDES.forEach((g, i) => { const autres = [1, 2, 3, 4].map(k => GUIDES[(i + k) % GUIDES.length]), S = src(g.src);
-    page(g.f, { titre: g.titre, desc: g.desc, og: 'article', ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1.replace(/'/g, '’'), description: g.desc, inLanguage: 'fr', datePublished: '2026-12-24', dateModified: '2026-12-24', author: { '@type': 'Organization', name: 'Plan de Prévention Express' }, publisher: { '@type': 'Organization', name: 'Plan de Prévention Express' } }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Outils et guides', item: 'outils-et-guides.html' }, { '@type': 'ListItem', position: 2, name: g.court.replace(/'/g, '’'), item: g.f }] }],
+    page(g.f, { titre: g.titre, desc: g.desc, og: 'article', ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1.replace(/'/g, '’'), description: g.desc, inLanguage: 'fr', datePublished: '2026-12-24', dateModified: '2026-12-24', author: { '@type': 'Organization', name: 'Plan de Prévention Express' }, publisher: { '@type': 'Organization', name: 'Plan de Prévention Express' } }],
       corps: `<div class="page-tete"><div class="dans"><p class="fil"><a href="outils-et-guides.html">Outils et guides</a></p><h1 data-split>${g.h1}</h1></div></div>
 <div class="dans article"><article class="texte"><div class="rep-courte"><p>${g.rep}</p></div>${g.corps}
 <div class="sources"><h2>Sources</h2><ul>${S.map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul><p>Textes consultés le 24 décembre 2026.</p></div></article>

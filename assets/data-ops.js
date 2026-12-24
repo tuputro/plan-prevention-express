@@ -2,7 +2,7 @@
    qual = titres à vérifier ; epi = protections ; sir = postes à suivi renforcé possibles ; l21 = points de l’arrêté du 19/03/1993 à vérifier ; an = annexes proposées */
 window.PP = window.PP || {};
 const PEMP = ["Nacelle élévatrice (PEMP)", "Vérification périodique de moins de 6 mois. Conducteur formé et autorisé par son employeur. Une personne au sol pendant l’emploi."];
-const ECHAF = ["Échafaudage roulant", "Montage par des personnes formées, stabilisateurs posés, roues bloquées, personne dessus pendant le déplacement."];
+const ECHAF = ["Échafaudage roulant", "Montage par des personnes formées, stabilisateurs posés, roues bloquées. Il se déplace toujours vide, sans personne dessus."];
 const ELECP = ["Outillage électroportatif", "Câbles et carters contrôlés avant chaque emploi, prises adaptées au lieu, batteries rechargées dans la zone indiquée."];
 const ECHEL = ["Échelle ou escabeau", "Réservé aux tâches courtes et peu risquées, ou quand rien d’autre n’est possible. État vérifié avant usage, pied et tête bloqués."];
 PP.OPS = [

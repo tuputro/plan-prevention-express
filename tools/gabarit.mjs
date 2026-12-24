@@ -1,7 +1,7 @@
 /* En-tête, pied et utilitaires communs à toutes les pages */
 import fs from 'node:fs'; import { logo } from './illus.mjs';
 export const RACINE = new URL('../', import.meta.url);
-export const typo = s => s.replace(/(<(?:script|style|svg)[\s\S]*?<\/(?:script|style|svg)>)|(<[^>]+>)|([^<]+)/g, (m, a, b, t) => t ? t.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ«<])/g, '’').replace(/ (?=[:;?!»%€])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2').replace(/(\d) (heures|h|mètres|m|t|km|mois|jours|litres|minutes|heure|dB|ans|an)\b/g, '$1\u00a0$2') : m);
+export const typo = s => s.replace(/(<(?:script|style|svg)[\s\S]*?<\/(?:script|style|svg)>)|(<[^>]+>)|([^<]+)/g, (m, a, b, t) => t ? t.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ«]|$)/g, '’').replace(/ (?=[:;?!»%€])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2').replace(/(\d) (heures|h|mètres|m|t|km|mois|jours|litres|minutes|heure|dB|ans|an)\b/g, '$1\u00a0$2') : b ? b.replace(/(placeholder|alt|aria-label|content)="([^"]*)"/g, (z, k, v) => `${k}="${v.replace(/(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])/g, '’')}"`) : m);
 export const ART = a => `<a href="https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase().replace('.', '')}">${a}</a>`;
 export const V = Date.now().toString(36);
 const NAV = [['exemple.html', 'Exemple'], ['outils-et-guides.html', 'Outils et guides'], ['index.html#tarif', 'Tarif'], ['aide.html', 'Aide']];

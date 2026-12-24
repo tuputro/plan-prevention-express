@@ -22,16 +22,16 @@ export const logo = `<svg viewBox="0 0 46 34" aria-hidden="true"><rect x="1.500"
 
 /* 1. la cour : le camion recule, la porte s'allume, le piéton traverse quand la voie est libre */
 export const heros = () => {
-  let s = `<g class="quai-m">${r(-300, 0, 1500, 900, C.petrole)}</g>`;
-  s += `<g class="quai-m">${r(-300, 0, 1500, 118, C.quai)}${r(-300, 108, 1500, 12, '#8fa3a7')}</g>`;
-  for (let i = -2; i < 8; i++) s += r(28 + i * 150, 96, 94, 26, '#6f868b', `stroke="${C.encre}" stroke-width="3"`) + r(20 + i * 150, 120, 12, 9, C.encre) + r(118 + i * 150, 120, 12, 9, C.encre);
+  let s = `<g class="quai-m">${r(-300, 0, 2400, 900, C.petrole)}</g>`;
+  s += `<g class="quai-m">${r(-300, 0, 2400, 118, C.quai)}${r(-300, 108, 2400, 12, '#8fa3a7')}</g>`;
+  for (let i = 0; i < 13; i++) s += r(28 + i * 150, 96, 94, 26, '#6f868b', `stroke="${C.encre}" stroke-width="3"`) + r(20 + i * 150, 120, 12, 9, C.encre) + r(118 + i * 150, 120, 12, 9, C.encre);
   s += `<g class="porte">${r(178, 96, 94, 26, C.hv, `stroke="${C.encre}" stroke-width="3"`)}<path d="M190 86h70" stroke="${C.hv}" stroke-width="7"/></g>`;
-  for (let i = -2; i < 9; i++) s += r(-4 + i * 150, 138, 9, 350, '#fff');
-  for (const [x, y, c] of [[40, 24], [76, 24], [470, 20], [506, 20, '#e4cb9c'], [470, 56], [640, 30], [676, 30, '#e4cb9c'], [-120, 24], [-84, 24], [820, 24]]) s += palette(x, y, c);
+  for (let i = 0; i < 14; i++) s += r(-4 + i * 150, 138, 9, 350, '#fff');
+  for (const [x, y, c] of [[40, 24], [76, 24], [470, 20], [506, 20, '#e4cb9c'], [470, 56], [640, 30], [676, 30, '#e4cb9c'], [940, 24], [976, 24], [1240, 30]]) s += palette(x, y, c);
   s += chariot(100, 40, { cls: 'cariste' });
-  s += r(-300, 560, 1500, 58, 'rgb(255 255 255 / .1)') + zebre(-300, 560, 1500, 58);
+  s += r(-300, 560, 2400, 58, 'rgb(255 255 255 / .1)') + zebre(-300, 560, 2400, 58);
   s += `<g class="croise">${r(180, 552, 100, 74, C.hv, `stroke="${C.encre}" stroke-width="4"`)}${[0, 1, 2, 3].map(i => r(190 + i * 23, 562, 12, 54, C.encre)).join('')}</g>`;
-  s += r(-300, 690, 1500, 9, '#fff'); for (let i = -4; i < 14; i++) s += r(i * 84, 790, 48, 8, '#fff');
+  s += r(-300, 690, 2400, 9, '#fff'); for (let i = 0; i < 24; i++) s += r(i * 84, 790, 48, 8, '#fff');
   s += fleche(330, 742, -90, .75) + fleche(560, 742, -90, .75) + fleche(76, 742, -90, .75);
   s += camion(491, 126, { caisse: '#dbe6e7', cab: '#7fb0ba' });
   s += camion(191, 126, { cls: 'arrive', feux: true });
@@ -40,13 +40,13 @@ export const heros = () => {
 };
 
 /* 2. la séquence : quatre temps */
-export const sequence = () => {
+export const sequence = (nb = 31) => {
   let s = r(0, 0, 700, 640, C.petrole) + r(0, 0, 700, 92, C.quai); for (let i = 0; i < 5; i++) s += r(24 + i * 140, 74, 88, 24, '#6f868b', `stroke="${C.encre}" stroke-width="3"`);
   for (let i = 0; i < 6; i++) s += r(-4 + i * 140, 112, 8, 300, '#fff');
   s += camion(174, 104, { cls: 'camion-s', k: .95 });
   s += zebre(0, 452, 700, 46);
   s += `<g class="f" data-f="2">${pieton(392, 330, { k: 1.25 })}${pieton(470, 356, { k: 1.25, gilet: '#fff', casque: C.hv })}<path d="M400 300q26-22 58 14" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 7"/></g>`;
-  s += `<g class="f" data-f="3"><rect x="150" y="96" width="230" height="250" fill="rgb(255 255 255 / .12)" stroke="#fff" stroke-width="5"/><rect x="300" y="250" width="250" height="190" fill="rgb(255 255 255 / .12)" stroke="#fff" stroke-width="5"/><rect x="300" y="250" width="80" height="96" fill="${C.hv}" stroke="${C.encre}" stroke-width="5"/><text x="340" y="312" font-size="40" font-weight="800" text-anchor="middle" fill="${C.encre}">31</text></g>`;
+  s += `<g class="f" data-f="3"><rect x="150" y="96" width="230" height="250" fill="rgb(255 255 255 / .12)" stroke="#fff" stroke-width="5"/><rect x="300" y="250" width="250" height="190" fill="rgb(255 255 255 / .12)" stroke="#fff" stroke-width="5"/><rect x="300" y="250" width="80" height="96" fill="${C.hv}" stroke="${C.encre}" stroke-width="5"/><text x="340" y="312" font-size="40" font-weight="800" text-anchor="middle" fill="${C.encre}">${nb}</text></g>`;
   s += `<g class="f" data-f="4"><g transform="rotate(-4 560 420)"><rect x="452" y="296" width="222" height="296" fill="${C.ombre}"/><rect x="444" y="286" width="222" height="296" fill="#fff"/><rect x="444" y="286" width="222" height="70" fill="${C.petrole}"/><rect x="560" y="304" width="60" height="34" fill="${C.hv}"/><rect x="462" y="376" width="150" height="14" fill="${C.encre}"/><rect x="462" y="402" width="186" height="7" fill="${C.quai}"/><rect x="462" y="418" width="170" height="7" fill="${C.quai}"/><rect x="462" y="434" width="186" height="7" fill="${C.quai}"/><rect x="462" y="474" width="86" height="74" fill="none" stroke="${C.petrole}" stroke-width="3"/><rect x="562" y="474" width="86" height="74" fill="none" stroke="${C.petrole}" stroke-width="3"/><path d="M472 530q14-34 22-10t14-6 26 4M572 526q12-26 20 0t18-14 28 10" fill="none" stroke="${C.encre}" stroke-width="3.500" stroke-linecap="round"/></g></g>`;
   return `<svg viewBox="0 0 700 640" aria-hidden="true">${s}</svg>`;
 };
