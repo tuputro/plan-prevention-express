@@ -1,3 +1,6 @@
 /* Doit rester identique aux offres de config.js */
-export const MARQUE = 'Démo';
-export const OFFRES = { complet: { nom: 'Document complet', prix: 49, jours: 365 } };
+export const MARQUE = 'Plan de Prévention Express';
+export const OFFRES = {
+  complet: { nom: 'Un document', prix: 49, jours: 365 },
+  pack10: { nom: 'Pack 10 documents', prix: 199, jours: 365, inclut: ['complet'] }
+};
