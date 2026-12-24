@@ -102,3 +102,5 @@ html:not(.js) .sequence .etapes li{opacity:1}html:not(.js) .sequence .f{opacity:
 .e404{display:grid;place-items:center;text-align:center;padding:60px 0 90px}.e404 svg{width:min(520px,100%);height:auto;margin-bottom:26px}.e404 p{margin-inline:auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .heros-doc .c{opacity:1}}
 @media print{.tete,.pied,.appel{display:none}body{background:#fff}}
+
+.k-dialog h2{margin:0 2.5rem .8rem 0}.dossiers li>span:first-child{min-width:0;overflow-wrap:anywhere}#fin .actions{margin-top:18px}#fin:focus{outline:0}
